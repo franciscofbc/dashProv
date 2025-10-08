@@ -302,7 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
     charts[canvasId] = new Chart(document.getElementById(canvasId), config);
   }
   function updateEvolucaoChart(data) {
-    const monthlyData = {};
     const uniqueTypes = [...new Set(data.map((item) => item.tipo))].sort();
     const colorPalette = [
       'rgba(54, 162, 235, 0.7)',
@@ -315,6 +314,8 @@ document.addEventListener('DOMContentLoaded', () => {
     uniqueTypes.forEach((type, index) => {
       typeColorMap[type] = colorPalette[index % colorPalette.length];
     });
+
+    const monthlyData = {};
     data.forEach((item) => {
       const monthYear = item.data.substring(0, 7);
       if (!monthlyData[monthYear]) {
@@ -323,7 +324,28 @@ document.addEventListener('DOMContentLoaded', () => {
       monthlyData[monthYear][item.tipo] =
         (monthlyData[monthYear][item.tipo] || 0) + item.valor;
     });
+
     const sortedLabels = Object.keys(monthlyData).sort();
+
+    const monthNames = [
+      'Jan',
+      'Fev',
+      'Mar',
+      'Abr',
+      'Mai',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Set',
+      'Out',
+      'Nov',
+      'Dez',
+    ];
+    const formattedLabels = sortedLabels.map((label) => {
+      const [year, month] = label.split('-');
+      return `${monthNames[parseInt(month) - 1]}/${year.substring(2)}`;
+    });
+
     const datasets = uniqueTypes.map((type) => {
       const chartData = sortedLabels.map(
         (label) => monthlyData[label][type] || 0
@@ -334,9 +356,13 @@ document.addEventListener('DOMContentLoaded', () => {
         backgroundColor: typeColorMap[type],
       };
     });
+
     renderChart('evolucaoChart', {
       type: 'bar',
-      data: { labels: sortedLabels, datasets: datasets },
+      data: {
+        labels: formattedLabels,
+        datasets: datasets,
+      },
       options: {
         responsive: true,
         maintainAspectRatio: false,
