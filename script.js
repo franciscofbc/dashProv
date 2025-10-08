@@ -501,18 +501,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById(
       'ativoIndividualTitle'
     ).innerText = `Evolução dos Proventos de ${ticker}`;
+
     if (ticker === 'Todos') {
       container.classList.add('hidden');
       return;
     }
     container.classList.remove('hidden');
+
     const assetData = filteredData
       .filter((d) => d.ticker === ticker)
       .sort((a, b) => new Date(a.data) - new Date(b.data));
+
     renderChart('ativoIndividualChart', {
       type: 'line',
       data: {
-        labels: assetData.map((d) => d.data),
+        // ALTERAÇÃO FEITA AQUI:
+        labels: assetData.map((d) => {
+          const parts = d.data.split('-'); // Ex: '2025-12-01' vira ['2025', '12', '01']
+          return `${parts[2]}/${parts[1]}/${parts[0]}`; // Retorna '01/12/2025'
+        }),
         datasets: [
           {
             label: 'Valor do Provento',
@@ -528,6 +535,12 @@ document.addEventListener('DOMContentLoaded', () => {
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
+        // Adicionado para garantir que o eixo Y comece em zero
+        scales: {
+          y: {
+            beginAtZero: true,
+          },
+        },
       },
     });
   }
