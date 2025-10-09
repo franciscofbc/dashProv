@@ -308,3 +308,34 @@ svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* Esconde o input de arquivo original de forma acessível */
+.input-escondido {
+  opacity: 0;
+  width: 0.1px;
+  height: 0.1px;
+  position: absolute;
+}
+
+/* Estiliza o label para que ele pareça um botão */
+.botao-customizado {
+  /* AQUI VOCÊ COLOCA A FONTE QUE QUISER! */
+
+  background-color: #007bff;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-block; /* Para que o padding funcione corretamente */
+}
+
+/* Efeito ao passar o mouse */
+.botao-customizado:hover {
+  background-color: #0056b3;
+}
+
+/* Estilo para o nome do arquivo (opcional) */
+#nome-arquivo {
+  margin-left: 10px;
+  color: #555;
+}

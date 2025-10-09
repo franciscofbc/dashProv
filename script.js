@@ -58,6 +58,21 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsText(file);
   });
 
+  // Encontra o input de arquivo e o span do nome do arquivo
+  const inputArquivo = document.getElementById('csvFileInput');
+  const spanNomeArquivo = document.getElementById('nome-arquivo');
+
+  // Adiciona um "ouvinte" que percebe quando um arquivo é selecionado
+  inputArquivo.addEventListener('change', function (event) {
+    // Pega o nome do primeiro arquivo selecionado
+    const nomeDoArquivo = event.target.files[0]
+      ? event.target.files[0].name
+      : 'Nenhum arquivo selecionado';
+
+    // Atualiza o texto do span
+    spanNomeArquivo.textContent = nomeDoArquivo;
+  });
+
   const clearDataBtn = document.getElementById('clearDataBtn');
   clearDataBtn.addEventListener('click', () => {
     if (

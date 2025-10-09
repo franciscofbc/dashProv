@@ -89,7 +89,9 @@
           Selecione um arquivo .csv com as colunas:
           <strong>ticker,tipo,data,valor</strong>
         </p>
-        <input type="file" id="csvFileInput" accept=".csv" />
+        <input type="file" id="csvFileInput" class="input-escondido" />
+        <label for="csvFileInput" class="botao-customizado">Anexar CSV</label>
+        <span id="nome-arquivo">Nenhum arquivo selecionado</span>
         <div class="example-container">
           <p><strong>Exemplo do formato esperado:</strong></p>
           <pre class="code-example"><code>ticker,tipo,data,valor
